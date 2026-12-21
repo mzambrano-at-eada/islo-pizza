@@ -1,4 +1,4 @@
-// Static version: no server. The order is checked and saved in this browser.
+// Static version: no server of our own. The order is checked here, sent to the Google Sheet (CONFIG.ordersUrl) when set, and saved in this browser.
 const form = document.getElementById("pay-form");
 const items = Cart.get();
 const fee = DATA.fee;
@@ -31,7 +31,7 @@ if (!items.length) {
 form.addEventListener("change", paint);
 paint();
 
-form.addEventListener("submit", (event) => {
+form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const error = document.getElementById("error");
   const data = Object.fromEntries(new FormData(form));
@@ -47,12 +47,26 @@ form.addEventListener("submit", (event) => {
     if (!DATA.payments[data.pay] || !DATA.slots.includes(data.slot)) throw new Error("Revisa la hora y la forma de pago.");
     const orderFee = delivery ? fee : 0;
     const code = Array.from(crypto.getRandomValues(new Uint8Array(3)), (b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
-    const orders = JSON.parse(localStorage.getItem("islo-orders") || "{}");
-    orders[code] = {
-      code, created: Date.now(), name, mode: delivery ? "delivery" : "pickup", address: delivery ? address : "",
+    const order = {
+      code, created: Date.now(), name, phone, mode: delivery ? "delivery" : "pickup", address: delivery ? address : "",
       slot: data.slot, pay: DATA.payments[data.pay], lines, fee: orderFee,
       total: lines.reduce((sum, l) => sum + l.total, 0) + orderFee,
     };
+    const button = document.getElementById("send");
+    button.disabled = true;
+    error.textContent = "";
+    if (CONFIG.ordersUrl) {
+      let reply;
+      try {
+        // text/plain keeps this a "simple" request, which Apps Script accepts without CORS preflight.
+        reply = await (await fetch(CONFIG.ordersUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) })).json();
+      } catch (_) {
+        reply = { ok: false };
+      }
+      if (!reply.ok) { button.disabled = false; throw new Error(reply.error || "No pudimos enviar tu pedido. Revisa tu internet e intenta de nuevo."); }
+    }
+    const orders = JSON.parse(localStorage.getItem("islo-orders") || "{}");
+    orders[code] = order;
     localStorage.setItem("islo-orders", JSON.stringify(orders));
     Cart.clear();
     location.href = `/pedido?c=${code}`;

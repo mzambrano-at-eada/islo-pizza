@@ -154,3 +154,8 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 
 /* the person tapped "reduce motion": show still pictures */
 @media (prefers-reduced-motion:reduce){.drop,.steam{opacity:.8}}
+
+/* payment card on the order page */
+.pay{border:2px solid var(--rd);padding:18px;margin:0 0 24px}
+.pay h3{font-size:22px;margin-bottom:8px}
+.pay p{margin:0 0 14px}
