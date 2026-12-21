@@ -38,9 +38,9 @@ h3{font-size:34px}
 .hero{position:relative;min-height:88svh;display:grid;place-items:center;overflow:hidden;text-align:center}
 .hero .bg{position:absolute;inset:0;background:url("pizza.jpg") center/cover}
 .hero .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(20,20,20,.35),rgba(20,20,20,.92) 75%)}
-.hero-in{position:relative;width:min(86vw,600px)}
-.hm{display:block;width:100%;height:auto;--lb:#f3e6cc;--ln:#f3e6cc}
-.tag{font-size:12px;letter-spacing:.26em;text-transform:uppercase;margin:18px 0 28px}
+.hero-in{position:relative;width:min(86vw,600px);padding-top:40px}
+.hm{display:block;width:67.9%;height:auto;margin:0 auto;--lb:#f3e6cc;--ln:#f3e6cc}
+.tag{font-size:12px;letter-spacing:.26em;text-transform:uppercase;margin:37px 0 26px}
 .hero .go{max-width:300px;margin:0 auto}
 
 /* menu */
