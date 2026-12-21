@@ -21,7 +21,7 @@
 <main class="narrow">
   <div id="missing" hidden>
     <h2>No lo encontramos.</h2>
-    <p>En esta demostración el pedido se guarda solo en el navegador donde lo hiciste. <a href="/#carta">Pedir de nuevo</a></p>
+    <p>Revisa el código de tu pedido. <a href="/#carta">Pedir de nuevo</a></p>
   </div>
   <div id="found" hidden>
     <p class="eyebrow" id="eyebrow"></p>
@@ -175,6 +175,11 @@
     <g class="bell"><path d="M270 60c-14 0-18 12-18 26l-6 10h48l-6-10c0-14-4-26-18-26z" fill="#f6cf6a"/><circle cx="270" cy="101" r="5" fill="#f6cf6a"/></g>
   </svg>
 </div>
+    <div class="pay" id="pay" hidden>
+      <h3>Confirma tu pago</h3>
+      <p id="pay-text"></p>
+      <a class="go" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    </div>
     <h2 id="now"></h2>
     <p class="lead" id="detail"></p>
     <ol class="steps" id="steps" aria-live="polite"></ol>
@@ -186,6 +191,7 @@
 
 
 <script src="/static/data.js"></script>
+<script src="/static/config.js"></script>
 <script src="/static/track.js"></script>
 
 </body>
