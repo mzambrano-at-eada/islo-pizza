@@ -7,7 +7,11 @@ const ESTADOS = ["Registrado", "Aprobado", "Preparando", "En el horno", "Reposan
 
 async function remote() {
   try {
-    const reply = await (await fetch(`${CONFIG.ordersUrl}?c=${encodeURIComponent(code)}`, { cache: "no-store" })).json();
+    // POST (not GET): this is the request type Apps Script answers reliably to browsers.
+    const reply = await (await fetch(CONFIG.ordersUrl, {
+      method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "status", code }),
+    })).json();
     if (!reply.ok) console.error("ISLO: la hoja no encontró el pedido", code, reply);
     return reply.ok ? reply : null;
   } catch (err) {
