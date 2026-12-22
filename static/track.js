@@ -7,9 +7,11 @@ const ESTADOS = ["Registrado", "Aprobado", "Preparando", "En el horno", "Reposan
 
 async function remote() {
   try {
-    const reply = await (await fetch(`${CONFIG.ordersUrl}?c=${encodeURIComponent(code)}`)).json();
+    const reply = await (await fetch(`${CONFIG.ordersUrl}?c=${encodeURIComponent(code)}`, { cache: "no-store" })).json();
+    if (!reply.ok) console.error("ISLO: la hoja no encontró el pedido", code, reply);
     return reply.ok ? reply : null;
-  } catch (_) {
+  } catch (err) {
+    console.error("ISLO: no se pudo leer la hoja", err);
     return null;
   }
 }
@@ -66,6 +68,7 @@ function show(order, first) {
   if (REAL) {
     const tick = async () => {
       const reply = await remote();
+      $("sync").hidden = Boolean(reply);
       if (!reply) return false; // keep what is on screen; try again next time
       return paint(Math.max(0, ESTADOS.indexOf(reply.estado)), reply.pagado);
     };
